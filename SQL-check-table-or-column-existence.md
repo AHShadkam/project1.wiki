@@ -8,8 +8,18 @@ DROP TABLE [AD_Customer].[dbo].[VERINT_POC_SAMPLE_GOLDEN];
 # Column Existence
 
 ```sql
-IF COL_LENGTH('CustomerID.dbo.NPJXTCN_GOLDEN_NJ_AMIR','Assoc_HH_Rec') is not null
-Begin
-    print 'it is here'
-End
+IF NOT EXISTS
+(
+select 1
+from CustomerID.INFORMATION_SCHEMA.COLUMNS
+Where TABLE_NAME = 'NPJXTCN_GOLDEN_NJ_AMIR'
+AND COLUMN_NAME = 'Assoc_Ind_Rec'
+)
+	BEGIN
+		print 'column not exists'
+	END
+ELSE
+	BEGIN
+		print 'column exists'
+	END;
 ```
