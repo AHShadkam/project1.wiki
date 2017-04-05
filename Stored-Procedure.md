@@ -25,3 +25,14 @@ from dbo.SOURCE_NPJXTCN_NJ
 
 select * into [CustomerID].[dbo].[ARIHANT_NEW_GOLDEN_NJ] from #Customer_info
 ```
+
+# ADD Column to a Table
+We may want to add a column to a table and populate it inside a stored proc.
+The problem is that we need ``GO`` command after the add column to actually create it.  
+But the problem is that ``GO`` is not allowed inside a SP.  
+Solution: Wrap the Column creation in a 
+```sql
+BEGIN TRANSACTION [Transaction_name]
+    -- content
+COMMIT TRANSACTION [Transaction_name]
+```
